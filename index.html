@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark" data-accent="gold">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>مدل‌خانه — گفتگو با همهٔ مدل‌های هوش مصنوعی، مقایسه، ابزارها و MCP</title>
+  <meta name="description" content="بیش از ۲۵۰ مدل هوش مصنوعی در یک صفحه: گفتگو با تصویر، مقایسهٔ هم‌زمان مدل‌ها، تولید تصویر، جستجوی وب، ابزارها و سرورهای MCP سفارشی." />
+  <meta name="theme-color" content="#0c1120" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <script>
+    try {
+      const p = JSON.parse(localStorage.getItem('modelkhaneh.v1'))?.prefs ?? {}
+      const d = document.documentElement
+      if (p.theme) d.dataset.theme = p.theme
+      if (p.accent) d.dataset.accent = p.accent
+      if (p.fontSize) d.dataset.size = p.fontSize
+      if (p.width) d.dataset.width = p.width
+    } catch {}
+  </script>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+  <div class="girih" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="shell" id="shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="گفتگوها">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path class="star" d="M24 3l5.3 7.9 9.3-1.9-1.9 9.3L44.6 24l-7.9 5.3 1.9 9.3-9.3-1.9L24 44.6l-5.3-7.9-9.3 1.9 1.9-9.3L3.4 24l7.9-5.3-1.9-9.3 9.3 1.9z"/><path class="m" d="M16.5 30V18l7.5 7.5 7.5-7.5v12"/></svg>
+        <div class="brand-text">
+          <h1 class="brand-name">مدل‌خانه</h1>
+          <p class="brand-sub" id="brandSub">همهٔ مدل‌ها، یک خانه</p>
+        </div>
+        <button class="icon-btn ghost side-close" id="sideClose" type="button" aria-label="بستن فهرست">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+
+      <div class="side-top">
+        <button class="btn-new" id="newChat" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          <span>گفتگوی تازه</span>
+          <kbd>Ctrl</kbd>
+        </button>
+        <button class="btn-arena" id="newArena" type="button" title="مقایسهٔ هم‌زمان چند مدل">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2" /><rect x="14" y="4" width="7" height="16" rx="2" /></svg>
+          <span>مقایسه</span>
+        </button>
+      </div>
+
+      <label class="side-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="M20 20l-4.5-4.5" /></svg>
+        <input id="convSearch" type="search" placeholder="جستجو در گفتگوها…" aria-label="جستجو در گفتگوها" />
+      </label>
+
+      <nav class="conv-list" id="convList"></nav>
+
+      <div class="side-actions">
+        <button class="side-btn" id="toolsBtnSide" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" /></svg>
+          <span>ابزارها و MCP</span>
+        </button>
+        <button class="side-btn" id="builderBtnSide" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M8 9l-2 3 2 3M16 9l2 3-2 3M13 8l-2 8" /></svg>
+          <span>سازندهٔ MCP</span>
+        </button>
+        <button class="side-btn" id="libraryBtnSide" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 4.6l3.8-1 3.7 15.5-3.8.9z" /></svg>
+          <span>کتابخانهٔ پرامپت</span>
+        </button>
+        <button class="side-btn" id="statsBtnSide" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
+          <span>آمار مصرف</span>
+        </button>
+      </div>
+
+      <div class="side-foot">
+        <button class="foot-btn" id="themeBtn" type="button" aria-label="تغییر پوسته" title="روشن / تیره">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" /></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+        </button>
+        <button class="foot-btn" id="paletteBtn" type="button" aria-label="فرمان‌ها" title="فرمان‌ها (Ctrl+J)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z" /></svg>
+        </button>
+        <button class="foot-btn" id="keysBtn" type="button" aria-label="میان‌برها" title="میان‌برهای صفحه‌کلید (?)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2" /><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" /></svg>
+        </button>
+        <div class="foot-stats" id="sideStats" aria-label="آمار مدل‌ها"></div>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="نمایش گفتگوها">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+        </button>
+
+        <button class="model-btn" id="modelBtn" type="button" aria-haspopup="dialog" title="انتخاب مدل (Ctrl+K)">
+          <span class="model-dot" id="modelDot"></span>
+          <span class="model-btn-text">
+            <span class="model-btn-name" id="modelName">در حال بارگذاری…</span>
+            <span class="model-btn-id" id="modelId" dir="ltr"></span>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg>
+        </button>
+
+        <div class="arena-bar" id="arenaBar" hidden></div>
+
+        <div class="think" id="think" role="group" aria-label="سطح فکر">
+          <span class="think-label">سطح فکر</span>
+          <div class="think-meter" id="thinkMeter"></div>
+          <span class="think-value" id="thinkValue"></span>
+        </div>
+
+        <div class="top-acts">
+          <button class="icon-btn" id="shareBtn" type="button" aria-label="اشتراک‌گذاری گفتگو" title="اشتراک‌گذاری گفتگو">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4" /></svg>
+          </button>
+          <button class="icon-btn tools-btn" id="toolsBtn" type="button" aria-label="ابزارها و MCP" title="ابزارها و MCP (Ctrl+/)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" /></svg>
+            <span class="count" id="toolsCount" hidden></span>
+          </button>
+          <button class="icon-btn" id="settingsBtn" type="button" aria-label="تنظیمات" title="تنظیمات (Ctrl+,)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="chat" id="chat" aria-live="polite"></section>
+      <button class="to-bottom" id="toBottom" type="button" aria-label="رفتن به پایین" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+      </button>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <div class="slash" id="slash" role="listbox" hidden></div>
+        <div class="composer-strip" id="composerStrip"></div>
+        <div class="composer-box">
+          <textarea id="input" rows="1" placeholder="پیامت را بنویس… ( / برای پرامپت‌های آماده)" dir="auto" aria-label="پیام"></textarea>
+          <div class="composer-row">
+            <div class="composer-tools">
+              <button class="c-btn" id="attachBtn" type="button" aria-label="پیوست فایل یا تصویر" title="پیوست تصویر یا فایل متنی">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8" /></svg>
+              </button>
+              <button class="c-btn" id="micBtn" type="button" aria-label="ورودی صوتی" title="گفتار به نوشتار">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+              </button>
+              <button class="c-btn" id="enhanceBtn" type="button" aria-label="بهبود پرامپت" title="بهبود پرامپت با هوش مصنوعی">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L15 9M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.7 1.3L21 13l-1.3.7L19 15l-.7-1.3L17 13l1.3-.7z" /></svg>
+              </button>
+              <button class="c-btn" id="libraryBtn" type="button" aria-label="پرامپت‌های آماده" title="پرامپت‌های آماده">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14l-7-4-7 4V6a2 2 0 0 1 2-2z" /></svg>
+              </button>
+              <span class="c-count" id="charCount"></span>
+            </div>
+            <div class="composer-send">
+              <button class="send" id="sendBtn" type="submit" aria-label="ارسال">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+              </button>
+              <button class="stop" id="stopBtn" type="button" aria-label="توقف" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" /></svg>
+              </button>
+            </div>
+          </div>
+          <input type="file" id="fileInput" multiple hidden accept="image/png,image/jpeg,image/webp,image/gif,.txt,.md,.csv,.json,.js,.mjs,.ts,.tsx,.jsx,.py,.html,.css,.xml,.yml,.yaml,.sql,.sh,.go,.rs,.java,.c,.cpp,.h,.php,.rb,.toml,.ini,.log,text/*" />
+        </div>
+        <div class="composer-hint" id="composerHint"></div>
+      </form>
+    </main>
+  </div>
+
+  <!-- Model picker -->
+  <dialog class="picker" id="picker" aria-label="انتخاب مدل">
+    <div class="picker-head">
+      <div class="picker-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="M20 20l-4.5-4.5" /></svg>
+        <input id="pickerSearch" type="search" placeholder="جستجوی مدل، سازنده یا شناسه…" aria-label="جستجوی مدل" />
+        <kbd>Esc</kbd>
+      </div>
+      <div class="picker-filters" id="pickerFilters"></div>
+      <div class="picker-tabs" id="pickerTabs" role="tablist"></div>
+    </div>
+    <div class="picker-arena" id="pickerArena" hidden></div>
+    <div class="picker-list" id="pickerList" role="listbox"></div>
+    <div class="picker-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> حرکت</span>
+      <span><kbd>Enter</kbd> انتخاب</span>
+      <span>ستاره = سنجاق کردن</span>
+    </div>
+  </dialog>
+
+  <!-- Settings drawer -->
+  <dialog class="drawer" id="drawer" aria-label="تنظیمات">
+    <form method="dialog" class="drawer-inner" id="settingsForm">
+      <div class="drawer-head">
+        <h2>تنظیمات</h2>
+        <button class="icon-btn" value="close" aria-label="بستن">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+
+      <div class="seg" id="drawerTabs" role="tablist">
+        <button type="button" role="tab" data-dtab="chat" aria-selected="true">گفتگو</button>
+        <button type="button" role="tab" data-dtab="look" aria-selected="false">ظاهر</button>
+        <button type="button" role="tab" data-dtab="data" aria-selected="false">داده‌ها</button>
+      </div>
+
+      <div class="dpane" data-pane="chat">
+        <section class="field">
+          <label for="systemPrompt">دستور سیستمی این گفتگو</label>
+          <p class="help">نقش، لحن یا قواعدی که مدل در کل این گفتگو رعایت کند.</p>
+          <textarea id="systemPrompt" rows="5" dir="auto" placeholder="مثلاً: تو یک دستیار برنامه‌نویسی هستی و همیشه کوتاه و فارسی جواب می‌دهی."></textarea>
+          <div class="presets" id="presets"></div>
+        </section>
+
+        <section class="field">
+          <label for="maxTokens">سقف توکن خروجی</label>
+          <p class="help">خالی بگذار تا پیش‌فرض هر مدل استفاده شود. برای مدل‌های فکرکننده، توکن‌های فکر هم جزو این سقف حساب می‌شوند.</p>
+          <input id="maxTokens" type="number" min="256" max="128000" step="256" placeholder="خودکار" dir="ltr" />
+        </section>
+
+        <section class="field">
+          <div class="field-row">
+            <label for="tempEnabled">دمای نمونه‌برداری (Temperature)</label>
+            <label class="switch"><input type="checkbox" id="tempEnabled" /><span></span></label>
+          </div>
+          <p class="help">فقط روی مدل‌هایی اعمال می‌شود که از آن پشتیبانی می‌کنند. عدد کمتر یعنی پاسخ دقیق‌تر و تکراری‌تر.</p>
+          <div class="range-row">
+            <input id="temperature" type="range" min="0" max="2" step="0.05" />
+            <output id="tempOut" dir="ltr">1.00</output>
+          </div>
+        </section>
+
+        <section class="field toggles">
+          <div class="field-row"><label for="showThinking">نمایش باز فرآیند فکر</label><label class="switch"><input type="checkbox" id="showThinking" /><span></span></label></div>
+          <div class="field-row"><label for="autoTitle">نام‌گذاری هوشمند گفتگوها</label><label class="switch"><input type="checkbox" id="autoTitle" /><span></span></label></div>
+          <div class="field-row"><label for="followups">پیشنهاد سؤال بعدی</label><label class="switch"><input type="checkbox" id="followups" /><span></span></label></div>
+          <div class="field-row"><label for="enterSend">ارسال با Enter</label><label class="switch"><input type="checkbox" id="enterSend" /><span></span></label></div>
+        </section>
+
+        <section class="field model-card" id="modelCard"></section>
+      </div>
+
+      <div class="dpane" data-pane="look" hidden>
+        <section class="field">
+          <label>پوسته</label>
+          <div class="choice" id="themeChoice">
+            <button type="button" data-theme-set="dark"><i class="sw sw-dark"></i>شب لاجوردی</button>
+            <button type="button" data-theme-set="light"><i class="sw sw-light"></i>کاغذ کاهی</button>
+            <button type="button" data-theme-set="auto"><i class="sw sw-auto"></i>مطابق سیستم</button>
+          </div>
+        </section>
+        <section class="field">
+          <label>رنگ تأکید</label>
+          <div class="accents" id="accentChoice">
+            <button type="button" data-accent-set="gold" style="--c:#d8ab57" aria-label="طلایی"><i></i>طلایی</button>
+            <button type="button" data-accent-set="firuzeh" style="--c:#4fc1ae" aria-label="فیروزه‌ای"><i></i>فیروزه</button>
+            <button type="button" data-accent-set="anar" style="--c:#e2735f" aria-label="اناری"><i></i>انار</button>
+            <button type="button" data-accent-set="lapis" style="--c:#7f9cf5" aria-label="لاجوردی"><i></i>لاجورد</button>
+            <button type="button" data-accent-set="saffron" style="--c:#f09a36" aria-label="زعفرانی"><i></i>زعفران</button>
+          </div>
+        </section>
+        <section class="field">
+          <label>اندازهٔ متن</label>
+          <div class="choice" id="sizeChoice">
+            <button type="button" data-size-set="sm">کوچک</button>
+            <button type="button" data-size-set="md">معمولی</button>
+            <button type="button" data-size-set="lg">بزرگ</button>
+          </div>
+        </section>
+        <section class="field">
+          <label>پهنای گفتگو</label>
+          <div class="choice" id="widthChoice">
+            <button type="button" data-width-set="narrow">باریک</button>
+            <button type="button" data-width-set="normal">معمولی</button>
+            <button type="button" data-width-set="wide">پهن</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="dpane" data-pane="data" hidden>
+        <section class="field">
+          <label>خروجی و ورودی</label>
+          <div class="btn-row">
+            <button type="button" class="btn-soft" id="exportMd">خروجی Markdown</button>
+            <button type="button" class="btn-soft" id="exportPrint">چاپ / PDF</button>
+            <button type="button" class="btn-soft" id="exportJson">پشتیبان JSON</button>
+            <button type="button" class="btn-soft" id="importJson">بازیابی از JSON</button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden />
+          </div>
+        </section>
+        <section class="field">
+          <label>فضای ذخیره‌سازی</label>
+          <p class="help" id="storageInfo"></p>
+        </section>
+        <section class="field danger">
+          <button type="button" class="btn-ghost" id="clearAll">پاک‌کردن همهٔ گفتگوها</button>
+        </section>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Tools & MCP -->
+  <dialog class="sheet" id="toolsDialog" aria-label="ابزارها و MCP">
+    <div class="sheet-head">
+      <div>
+        <h2>ابزارها و MCP</h2>
+        <p class="help">مدل می‌تواند وسط پاسخ ابزار صدا بزند: جستجوی وب، ماشین‌حساب، سرورهای MCP بیرونی و سرورهایی که خودت می‌سازی.</p>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="بستن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+    </div>
+    <div class="master">
+      <div>
+        <strong>استفاده از ابزارها در گفتگو</strong>
+        <span class="help" id="masterHelp"></span>
+      </div>
+      <label class="switch"><input type="checkbox" id="toolsMaster" /><span></span></label>
+    </div>
+    <div class="seg" id="toolsTabs" role="tablist">
+      <button type="button" role="tab" data-tab="builtin" aria-selected="true">داخلی</button>
+      <button type="button" role="tab" data-tab="mcp">سرورهای MCP</button>
+      <button type="button" role="tab" data-tab="custom">MCP سفارشی</button>
+      <button type="button" role="tab" data-tab="connect">اتصال بیرونی</button>
+    </div>
+    <div class="sheet-body" id="toolsBody"></div>
+  </dialog>
+
+  <!-- Custom MCP builder -->
+  <dialog class="sheet wide" id="builder" aria-label="سازندهٔ MCP سفارشی">
+    <div class="sheet-head">
+      <div>
+        <h2 id="builderTitle">سازندهٔ MCP سفارشی</h2>
+        <p class="help">سرور MCP خودت را بدون کدنویسی بساز. ابزارها را تعریف کن، ذخیره کن و آدرسش را در همین برنامه یا Claude Desktop، Cursor و هر کلاینت MCP دیگری استفاده کن.</p>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="بستن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+    </div>
+    <div class="sheet-body" id="builderBody"></div>
+    <div class="sheet-foot" id="builderFoot"></div>
+  </dialog>
+
+  <!-- Generic sheet (library, stats, shortcuts, share) -->
+  <dialog class="sheet" id="panel" aria-labelledby="panelTitle">
+    <div class="sheet-head">
+      <div>
+        <h2 id="panelTitle"></h2>
+        <p class="help" id="panelHelp"></p>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="بستن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+    </div>
+    <div class="sheet-body" id="panelBody"></div>
+  </dialog>
+
+  <!-- Command palette -->
+  <dialog class="palette" id="palette" aria-label="فرمان‌ها">
+    <div class="picker-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z" /></svg>
+      <input id="paletteSearch" type="search" placeholder="یک فرمان بنویس…" aria-label="جستجوی فرمان" />
+      <kbd>Esc</kbd>
+    </div>
+    <div class="palette-list" id="paletteList" role="listbox"></div>
+  </dialog>
+
+  <!-- Artifact / image viewer -->
+  <dialog class="viewer" id="viewer" aria-label="نمایش">
+    <div class="viewer-head">
+      <strong id="viewerTitle"></strong>
+      <div class="btn-row">
+        <a class="btn-soft" id="viewerDl" download hidden>دانلود</a>
+        <button class="icon-btn" type="button" data-close aria-label="بستن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+    </div>
+    <div class="viewer-body" id="viewerBody"></div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
