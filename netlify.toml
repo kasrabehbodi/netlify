@@ -1,0 +1,7 @@
+# This repository currently contains no application code (no package.json,
+# framework, or source files), so there is nothing to compile. Netlify
+# deploys the repository root as-is. When an app is added, set `command` to
+# its build command and `publish` to the folder that build writes.
+[build]
+  command = ""
+  publish = "."
